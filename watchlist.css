@@ -1,0 +1,81 @@
+body {
+      font-family: Arial, sans-serif;
+      padding: 0px;
+      background: #111;
+      color: #ffffff;
+    }
+    
+    .movie-card {
+      background: #222;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    .movie-title { font-size: 28px; font-weight: bold;
+        width: 100%;
+        flex-basis: 100%;
+    }
+    .movie-desc { font-size: 15px; color: #ccc; 
+    flex-basis: 75%;
+    margin: 1% 1% 1% 0%;
+    }
+
+    .movie-card{
+       
+        flex: 0 0 45%;
+        display: flex;
+        margin: 1%;
+        flex-wrap: wrap;
+    }
+    .movie-card img{
+        width: 140px;
+        border-radius: 10px;
+
+    }
+
+    #watchlistContainer{
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+.footer{
+    display: flex;
+    width: 100%;
+    background-color: #ffffff;
+    color: black;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    font-size: 15px;
+    height: 70px;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    
+}
+
+.footer div img{
+    width: 30px;
+}
+
+.footer div{
+    text-align: center;
+    width: 20%;
+    padding-top: 1px;
+}
+
+.footer a{
+    text-decoration: none;
+    color: black;
+}
+
+.footer.hidden{
+    transform: translateY(100%);
+    opacity: 1;
+}
+
+.removelist{
+    background-color: orangered;
+    padding: 3px;
+    border-radius: 2px;
+    
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="watchlist.css">
+  <title>My Watchlist</title>
+
+   
+
+</head>
+<body>
+  <h1>  | My Watchlist</h1>
+  <div id="watchlistContainer">
+    
+  </div>
+
+      <footer class="footer">
+        <div>
+          <a href="front.html"><img src="home-icon-transparent-free-png.webp" alt=""></a>
+          <a href="front.html"><p>Home</p></a>
+        </div>
+        <div>
+          <a href="index.html"><img src="person.jpg" alt=""></a>
+          <a href="index.html"><p>Profile</p></a>
+        </div>
+        <div>
+          <a href="front.html"><img src="cate.png" alt=""></a>
+          <a href="front.html"><p>Home</p></a>
+        </div>
+        <div>  <a href="index.html">     <img src="expo.png" alt=""></a>
+          <a href="index.html"><p>Search</p></a></div>
+        <div>       <img src="wish4.png" alt="">
+          <a href="watchlist.html"><p>Watch List</p></a></div>
+       </footer>
+
+  <script>
+    // fetch from backend
+    fetch("http://localhost:3000/watchlist")
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("watchlistContainer");
+        container.innerHTML = "";
+
+        if (data.length === 0) {
+          container.innerHTML = "<p>No movies in watchlist yet 😢</p>";
+          return;
+        }
+
+
+
+        data.forEach(item => {
+          const div = document.createElement("div");
+          div.classList.add("movie-card");
+
+          const img=document.createElement("img");
+          
+          img.src=item.poster;
+          
+          div.innerHTML = `
+            <div class="movie-title">${item.title}</div>
+            <div class="movie-desc">${item.description || "No description"}</div>
+            
+            
+          `;
+          div.appendChild(img);
+          
+          container.appendChild(div);
+        });
+      })
+      .catch(err => {
+        console.error(err);
+        document.getElementById("watchlistContainer").innerHTML = "<p>Error loading watchlist</p>";
+      });
+
+      const footers = document.getElementsByClassName("footer");
+      let lastscroll=0;
+      window.addEventListener('scroll',()=>{
+        const currentscroll=window.scrollY;
+        for(let footer of footers){
+          if(currentscroll>lastscroll){
+            footer.classList.add('hidden');
+
+          }
+          else{
+          footer.classList.remove('hidden');
+          }
+
+        }
+        
+        lastscroll=currentscroll;
+      });
+  </script>
+</body>
+</html>
